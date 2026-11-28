@@ -1,0 +1,11 @@
+node_modules/
+data/*
+!data/.gitkeep
+data/.sesskey
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.tmp
+agenda.json

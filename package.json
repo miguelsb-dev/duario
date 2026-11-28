@@ -1,0 +1,14 @@
+{
+  "name": "duario",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared household agenda for browser and mobile — Node server, zero runtime deps.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="pollo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F3E3A0">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Duario">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Duario</title>
+  <link rel="icon" href="/icon.png?v=5" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/logo-mark.png?v=12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,640;1,9..144,500;1,9..144,640&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=69">
+  <script src="/theme-init.js?v=12"></script>
+</head>
+<body>
+  <div id="boot" class="screen">
+    <div class="boot-card">
+      <span class="logo" aria-hidden="true"></span>
+      <p>Duario</p>
+    </div>
+  </div>
+
+  <section id="welcome" class="screen entrance" hidden>
+    <div class="entrance-copy">
+      <p class="kicker">Duario</p>
+      <h1>Una agenda,<br>en el navegador.</h1>
+      <p class="lede">Se abre en el ordenador y en el móvil, en la misma dirección.</p>
+      <div class="postits" role="group" aria-label="Tema">
+        <button type="button" class="postit" style="--paper:#F3E3A0;--tilt:-8deg" data-act="theme" data-theme-pick="pollo" aria-label="Amarillo"></button>
+        <button type="button" class="postit" style="--paper:#A11D38;--tilt:-3deg" data-act="theme" data-theme-pick="vampiro" aria-label="Rojo"></button>
+        <button type="button" class="postit" style="--paper:#E4CFA8;--tilt:2deg" data-act="theme" data-theme-pick="vintage-claro" aria-label="Claro"></button>
+        <button type="button" class="postit" style="--paper:#8A6244;--tilt:7deg" data-act="theme" data-theme-pick="vintage-oscuro" aria-label="Oscuro"></button>
+        <button type="button" class="postit" style="--paper:#C8C8C8;--tilt:-4deg" data-act="theme" data-theme-pick="negro" aria-label="Negro"></button>
+      </div>
+    </div>
+    <form id="welcome-form" class="entrance-form">
+      <label>Nombre <input name="household" maxlength="40" placeholder="Duario"></label>
+      <label>Tu nombre <input name="me" required maxlength="32" placeholder="Tu nombre"></label>
+      <label>Código de la agenda <input name="code" required minlength="8" maxlength="64" placeholder="Mínimo 8 caracteres" autocomplete="off"></label>
+      <button class="btn primary" type="submit">Empezar</button>
+    </form>
+  </section>
+
+  <section id="gate" class="screen entrance" hidden>
+    <div class="entrance-copy">
+      <p class="kicker">Duario</p>
+      <h1 id="gate-title">Código de la agenda.</h1>
+      <p class="lede" id="gate-lede">El que se puso al empezar. Cada navegador lo recuerda.</p>
+    </div>
+    <form id="gate-form" class="entrance-form">
+      <label id="gate-label" for="gate-code">Código <input id="gate-code" name="code" type="password" required minlength="8" maxlength="64" autocomplete="current-password" placeholder="Mínimo 8 caracteres"></label>
+      <div class="gate-actions">
+        <div class="postits postits-quiet" role="group" aria-label="Tema">
+          <button type="button" class="postit" style="--paper:#F3E3A0;--tilt:-6deg" data-act="theme" data-theme-pick="pollo" aria-label="Amarillo" aria-pressed="true"></button>
+          <button type="button" class="postit" style="--paper:#A11D38;--tilt:-2deg" data-act="theme" data-theme-pick="vampiro" aria-label="Rojo"></button>
+          <button type="button" class="postit" style="--paper:#E4CFA8;--tilt:2deg" data-act="theme" data-theme-pick="vintage-claro" aria-label="Claro"></button>
+          <button type="button" class="postit" style="--paper:#8A6244;--tilt:5deg" data-act="theme" data-theme-pick="vintage-oscuro" aria-label="Oscuro"></button>
+          <button type="button" class="postit" style="--paper:#C8C8C8;--tilt:-3deg" data-act="theme" data-theme-pick="negro" aria-label="Negro"></button>
+        </div>
+        <button class="btn primary" type="submit">Entrar</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="who" class="screen entrance" hidden>
+    <div class="entrance-copy">
+      <p class="kicker">Duario</p>
+      <h1>¿Quién eres?</h1>
+      <p class="lede">Cada navegador se queda con un nombre.</p>
+      <div id="who-list" class="who-names"></div>
+    </div>
+  </section>
+
+  <div id="app" class="shell" hidden>
+    <aside id="sidebar" class="panel sidebar"></aside>
+    <main class="panel main">
+      <header id="top" class="top"></header>
+      <div id="canvas"></div>
+    </main>
+    <nav id="tabbar" class="tabbar" aria-label="Vistas"></nav>
+  </div>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <div id="sheet" class="sheet-back" hidden></div>
+  <div id="ask" class="ask" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="banner" class="banner" hidden></div>
+  <input id="sheet-file" type="file" accept=".csv,.txt,.tsv,.xlsx,text/csv" hidden>
+  <script type="module" src="/app.js?v=62"></script>
+</body>
+</html>
