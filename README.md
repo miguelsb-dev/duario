@@ -62,7 +62,7 @@ Node HTTP server (server.mjs)
 | Crypto | SHA-256 access codes · scrypt + AES for sealed personal content |
 | Auth | Header-based code · HttpOnly session cookie · IP rate limits |
 
-The intentional constraint: **one deployable folder**. Easy to host on a small VPS or PaaS (this project runs in production on alwaysdata).
+The intentional constraint: **one deployable folder**. Easy to host on a small VPS or PaaS.
 
 ---
 
