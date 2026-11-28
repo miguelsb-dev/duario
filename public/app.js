@@ -1538,7 +1538,7 @@ function onDoubleClick(event) {
 }
 
 function downloadTemplate() {
-  const text = "dia;fecha;inicio;fin;titulo\nJ;12-nov;15:00;20:15;Trabajo Ale\nV;13-nov;15:00;20:15;Trabajo Ale\nS;14-nov;OFF;OFF;\nD;15-nov;OFF;OFF;\nL;16-nov;15:00;22:00;Trabajo Ale\n";
+  const text = "dia;fecha;inicio;fin;titulo\nJ;12-nov;15:00;20:15;Trabajo\nV;13-nov;15:00;20:15;Trabajo\nS;14-nov;OFF;OFF;\nD;15-nov;OFF;OFF;\nL;16-nov;15:00;22:00;Trabajo\n";
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
   link.download = "horario.csv";
