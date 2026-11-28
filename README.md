@@ -1,82 +1,82 @@
 # Duario
 
-**Shared household agenda in the browser — desktop and mobile, one URL, no store install.**
+**Agenda compartida en el navegador — ordenador y móvil, una sola URL, sin pasar por la tienda.**
 
-Duario is a small, intentional product: a private calendar for two (or a few) people who live together. Natural-language events in Spanish, personal layers, locked notes, and a lock screen so the same host can expose other public sites without exposing the agenda.
+Duario es un producto pequeño y deliberado: un calendario privado para dos (o unas pocas) personas que viven juntas. Eventos en español natural, capas personales, notas cerradas y pantalla de bloqueo, para poder compartir el mismo hosting con otras webs públicas sin enseñar la agenda.
 
 <p align="center">
-  <img src="docs/agenda-locked.png" alt="Duario lock screen" width="720" />
+  <img src="docs/agenda-locked.png" alt="Pantalla de bloqueo de Duario" width="720" />
 </p>
 
 <p align="center">
-  <img src="docs/agenda-month.png" alt="Duario month view (sample data redacted)" width="720" />
+  <img src="docs/agenda-month.png" alt="Vista mes de Duario (datos de ejemplo censurados)" width="720" />
 </p>
 
 ---
 
-## Why it exists
+## Para qué sirve
 
-Most calendar apps are either too heavy for a couple’s day-to-day, or too public for personal life. Duario sits in between:
+La mayoría de calendarios o pesan demasiado para el día a día de una pareja, o son demasiado públicos. Duario se queda en medio:
 
-- Opens as a **web app** (and installable APK / home-screen wrapper that loads the same origin)
-- Syncs through a **single Node server** — no SaaS account, no third-party calendar sync
-- Protects content with an **access code**, rate limiting, and session cookies
-- Speaks Spanish the way people type: `cena el viernes a las 21`, `gym cada lunes 8h`
+- Se abre como **web** (y como APK / acceso al inicio que carga el mismo origen)
+- Sincroniza con un **servidor Node** — sin cuenta SaaS ni sync de terceros
+- Protege el contenido con **código de acceso**, rate limiting y cookie de sesión
+- Entiende español como se escribe: `cena el viernes a las 21`, `gym cada lunes 8h`
 
 ---
 
-## Product surface
+## Qué incluye
 
-| Area | What you get |
+| Área | Qué hay |
 | --- | --- |
-| Views | Month · week · day · list · tasks |
-| Capture | Natural-language parsing, recurrence, all-day ranges |
-| Layers | Shared + personal calendars, hide per device |
-| Privacy | Household access code · optional per-person lock for private notes |
-| Media | Photos, PDF, short video on events/tasks |
-| Import | CSV / Excel shift sheets → calendar |
-| UX | Five themes, quiet hours, local reminders |
+| Vistas | Mes · semana · día · lista · tareas |
+| Captura | Lenguaje natural, recurrencia, rangos de día completo |
+| Capas | Calendarios compartidos y personales, ocultables por dispositivo |
+| Privacidad | Código de la casa · candado opcional por persona para lo privado |
+| Media | Fotos, PDF y vídeo corto en eventos/tareas |
+| Importar | Hojas CSV / Excel de turnos → calendario |
+| UX | Cinco temas, silencio de noche, avisos locales |
 
-Event titles in the month screenshot above are **placeholder pills** — production data never ships in this repository.
+Los títulos del mes en la captura de arriba son **pastillas de ejemplo** — los datos reales no van en este repositorio.
 
 ---
 
-## Architecture
+## Arquitectura
 
 ```
-browser (vanilla ES modules)
+navegador (módulos ES vanilla)
         │  HTTPS
         ▼
-Node HTTP server (server.mjs)
+servidor HTTP Node (server.mjs)
         │
-        ├─ /api/*     auth + mutate + files
-        ├─ static     public/*
-        └─ data/      agenda.json · backups · uploads
+        ├─ /api/*     auth + mutaciones + archivos
+        ├─ estáticos  public/*
+        └─ data/      agenda.json · backups · subidas
 ```
 
-| Layer | Stack |
+| Capa | Stack |
 | --- | --- |
-| UI | HTML · CSS · vanilla JS modules (no React/Vue build step) |
-| Server | Node.js ≥ 18, zero npm runtime dependencies |
-| Persistence | Atomic JSON writes + rolling backups |
-| Crypto | SHA-256 access codes · scrypt + AES for sealed personal content |
-| Auth | Header-based code · HttpOnly session cookie · IP rate limits |
+| UI | HTML · CSS · JS vanilla (sin React/Vue ni build) |
+| Servidor | Node.js ≥ 18, cero dependencias npm en runtime |
+| Persistencia | Escrituras JSON atómicas + backups rotativos |
+| Criptografía | Códigos con SHA-256 · scrypt + AES para lo sellado |
+| Auth | Código por cabecera · cookie HttpOnly · límites por IP |
 
-The intentional constraint: **one deployable folder**. Easy to host on a small VPS or PaaS.
-
----
-
-## Security model (high level)
-
-- Access code is stored **salted + hashed** server-side — never embedded in HTML/JS
-- Failed unlocks are **rate-limited per IP** with escalating lockouts
-- Attachments under `/api/file/*` require a valid session or code
-- `localStorage` on *your* device may remember the code after unlock; a cold visitor only sees the lock screen
-- This repo contains **no** production `agenda.json`, uploads, or secrets
+La restricción a propósito: **una carpeta desplegable**. Cabe en un VPS o PaaS pequeño.
 
 ---
 
-## Quick start
+## Seguridad (a alto nivel)
+
+- El código se guarda **con salt + hash** en el servidor — nunca en el HTML/JS
+- Los fallos de desbloqueo van **limitados por IP** con bloqueos crecientes
+- Los adjuntos en `/api/file/*` exigen sesión o código válidos
+- En *vuestro* dispositivo, `localStorage` puede recordar el código tras entrar; un visitante frío solo ve la pantalla de bloqueo
+- Este repo **no** incluye `agenda.json` de producción, subidas ni secretos
+
+---
+
+## Arranque rápido
 
 ```bash
 git clone https://github.com/miguelsb-dev/duario.git
@@ -84,40 +84,40 @@ cd duario
 node server.mjs
 ```
 
-Open `http://localhost:4177`. On first run, create the household and set an access code (**≥ 8 characters**).
+Abre `http://localhost:4177`. En el primer arranque crea la casa y un código de acceso (**≥ 8 caracteres**).
 
 ```bash
-npm start   # same as node server.mjs
+npm start   # igual que node server.mjs
 ```
 
-Data lands in `data/` (gitignored). Copy that folder to back up a live agenda.
+Los datos viven en `data/` (ignorado por git). Copia esa carpeta para respaldar una agenda en marcha.
 
 ---
 
-## Project layout
+## Estructura
 
 ```
 duario/
-├── server.mjs          HTTP API + static hosting
-├── lib/privacy.js      Access codes, sealing, domain ops
-├── public/             App shell (app, styles, parsers)
-├── data/               Runtime state (local only)
-└── docs/               README screenshots
+├── server.mjs          API HTTP + estáticos
+├── lib/privacy.js      Códigos, sellado, operaciones de dominio
+├── public/             App (app, estilos, parsers)
+├── data/               Estado en runtime (solo local)
+└── docs/               Capturas del README
 ```
 
 ---
 
-## Design notes
+## Diseño
 
-Typography mixes a display serif for dates with a clean geometric sans for UI. Themes are first-class (warm yellow, wine, vintage light/dark, black) — not an afterthought dark-mode toggle. Motion stays minimal; hierarchy comes from type and whitespace.
+Tipografía con serif de display para las fechas y sans geométrica limpia para la UI. Los temas son de primera clase (amarillo, vino, vintage claro/oscuro, negro), no un dark mode a medias. Poco movimiento; la jerarquía la marcan el tipo y el espacio.
 
-Built as a portfolio-grade personal tool: shippable, readable source, no framework fashion debt.
+Hecho como herramienta personal de nivel portfolio: se puede desplegar, el código se lee, sin deuda de moda de frameworks.
 
 ---
 
-## License
+## Licencia
 
-MIT — see [`LICENSE`](LICENSE).
+MIT — ver [`LICENSE`](LICENSE).
 
 ---
 
